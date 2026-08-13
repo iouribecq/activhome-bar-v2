@@ -1,4 +1,8 @@
-// Activhome Bar V2 - v0.1.0
+// Activhome Bar V2 - v0.1.1
+//
+// CHANGELOG v0.1.1:
+// - FIX UI: force le texte sous les icônes en blanc (#FFFFFF), indépendamment du thème.
+// - Aucun autre changement du rendu, de l’éditeur, des actions ou du comportement tactile.
 //
 // CHANGELOG v0.2.6:
 // - FIX EDITOR: le champ Nom des items utilise désormais le sélecteur texte natif Home Assistant.
@@ -717,6 +721,7 @@
 
           .ico{ --mdc-icon-size: ${iconSize}px; }
           .lbl{
+            color: #FFFFFF;
             font-size: ${labelSize}px;
             font-weight: var(--ha-font-weight-normal, var(--paper-font-body1_-_font-weight, 500));
             line-height: 1.1;
