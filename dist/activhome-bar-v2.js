@@ -1,4 +1,9 @@
-// Activhome Bar V2 - v0.1.1
+// Activhome Bar V2 - v0.1.2
+//
+// CHANGELOG v0.1.2:
+// - FIX NAVIGATION: les actions navigate délèguent désormais la navigation à Home Assistant via hass-action.
+// - FIX NAVIGATION: suppression du fallback history.pushState(), afin de préserver correctement l’historique des subviews et la flèche Retour.
+// - Aucun autre changement du rendu, de l’éditeur, des actions, de la visibilité ou du comportement tactile.
 //
 // CHANGELOG v0.1.1:
 // - FIX UI: force le texte sous les icônes en blanc (#FFFFFF), indépendamment du thème.
@@ -548,8 +553,7 @@
         if (a === "navigate") {
           const path = String(act.navigation_path || act.navigationPath || "").trim();
           if (!path) return;
-          history.pushState(null, "", path);
-          window.dispatchEvent(new Event("location-changed"));
+          fireEvent(this, "hass-action", { config: item, action: "tap" });
           return;
         }
 
@@ -591,8 +595,7 @@
       if (action === "navigate") {
         const path = String(item.navigation_path || "").trim();
         if (!path) return;
-        history.pushState(null, "", path);
-        window.dispatchEvent(new Event("location-changed"));
+        fireEvent(this, "hass-action", { config: item, action: "tap" });
         return;
       }
       if (action === "more-info") {
