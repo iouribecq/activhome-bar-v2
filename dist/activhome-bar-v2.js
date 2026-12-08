@@ -1,4 +1,12 @@
-// Activhome Bar V2 - v0.1.2
+// Activhome Bar V2 - v0.1.3
+//
+// CHANGELOG v0.1.3:
+// - CORRECTIF: éditeur visuel vide avec les versions récentes de Home Assistant.
+//   HA peut appeler setConfig() avant d'insérer l'éditeur dans la page : la zone de
+//   dessin (shadowRoot) n'existait pas encore, le rendu échouait sans bruit et n'était
+//   jamais retenté. La zone de dessin est désormais créée dès la construction.
+// - CORRECTIF INSTALLATION: hacs.json enregistré sans BOM (caractère invisible en tête
+//   de fichier) ; HACS refusait la mise à jour (« missing the hacs.json file »).
 //
 // CHANGELOG v0.1.2:
 // - FIX NAVIGATION: les actions navigate délèguent désormais la navigation à Home Assistant via hass-action.
@@ -832,6 +840,12 @@
 
   // -------------------------- Editor V2 (single-item UI) ----------------------------
   class ActivhomeBarEditor extends HTMLElement {
+    constructor() {
+      super();
+      // v0.1.3 : zone de dessin créée tout de suite, quel que soit l'ordre d'appel de HA
+      this.attachShadow({ mode: "open" });
+    }
+
     set hass(hass) {
       this._hass = hass;
       if (this._globalFieldsEl) this._buildGlobalFields();
@@ -864,6 +878,7 @@
 
     _ensureRendered() {
       if (this._rendered) return;
+      if (!this.shadowRoot) this.attachShadow({ mode: "open" });
       this._rendered = true;
       this.shadowRoot.innerHTML = `
         <style>
