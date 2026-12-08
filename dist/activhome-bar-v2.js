@@ -1,4 +1,9 @@
-// Activhome Bar V2 - v0.1.3
+// Activhome Bar V2 - v0.1.4
+//
+// CHANGELOG v0.1.4:
+// - CORRECTIF INSTALLATION: hacs.json indiquait le nom et le fichier de la carte
+//   Activhome Bar (v1). Désormais : « Activhome Bar V2 » / activhome-bar-v2.js.
+//   Code de la carte identique à la v0.1.3.
 //
 // CHANGELOG v0.1.3:
 // - CORRECTIF: éditeur visuel vide avec les versions récentes de Home Assistant.
